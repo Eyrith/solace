@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { allFontVariables } from "@/lib/design-system/fonts";
 import { DesignSystemProvider } from "@/components/providers/design-system-provider";
 import { ToastProvider } from "@/components/ui/toast";
+import "@astryxdesign/core/reset.css";
+import "@astryxdesign/core/astryx.css";
+import { Theme } from "@astryxdesign/core/theme";
+import { themes, defaultThemeSlug } from "@/astryx-themes";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -62,7 +66,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-dvh bg-[var(--background)] text-[var(--foreground)] antialiased">
         <DesignSystemProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <Theme theme={themes[defaultThemeSlug]}>
+            <ToastProvider>{children}</ToastProvider>
+          </Theme>
         </DesignSystemProvider>
       </body>
     </html>
